@@ -1,50 +1,54 @@
-# Welcome to your Expo app 👋
+# location-and-map
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+แอป Expo (React Native) สำหรับแสดงสถานที่สำคัญ (Point of Interest) 10 แห่งบนแผนที่ เมื่อกดเลือกสถานที่จากรายชื่อ แผนที่จะเลื่อน/ซูมไปยังตำแหน่งนั้นโดยอัตโนมัติ และหมุด (marker) แต่ละจุดจะมีป้ายกำกับชื่อสถานที่แสดงอยู่บนแผนที่
 
-## Get started
+## ฟีเจอร์
 
-1. Install dependencies
+- รายชื่อสถานที่สำคัญ 10 แห่ง แสดงเป็นลิสต์ด้านล่างแผนที่ ([constants/places.ts](constants/places.ts))
+- กดเลือกสถานที่ในลิสต์ → แผนที่เลื่อนไปยังตำแหน่งที่เลือกพร้อมแอนิเมชัน และรายการ/หมุดที่เลือกจะถูกไฮไลต์
+- กดหมุดบนแผนที่ได้โดยตรง เพื่อเลือกสถานที่นั้นเช่นกัน
+- หมุดทุกจุดแสดงป้ายชื่อสถานที่ (label) อยู่บนแผนที่ตลอดเวลา ไม่ต้องกดหมุดก่อนถึงจะเห็นชื่อ
+- ขอสิทธิ์ตำแหน่งผู้ใช้ (foreground location) เพื่อแสดงตำแหน่งปัจจุบันบนแผนที่ (ถ้าอนุญาต)
+
+## เทคโนโลยีที่ใช้
+
+- [Expo SDK 54](https://docs.expo.dev/versions/v54.0.0/) + [Expo Router](https://docs.expo.dev/router/introduction/) (file-based routing)
+- [react-native-maps](https://github.com/react-native-maps/react-native-maps) สำหรับแสดงแผนที่และหมุด
+- [expo-location](https://docs.expo.dev/versions/latest/sdk/location/) สำหรับขอตำแหน่งผู้ใช้ปัจจุบัน
+
+## วิธีติดตั้งและรัน
+
+1. ติดตั้ง dependencies
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. เริ่มเซิร์ฟเวอร์พัฒนา (Metro)
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. เปิดแอปด้วยวิธีใดวิธีหนึ่งจากผลลัพธ์ที่แสดงในเทอร์มินัล:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   - **สแกน QR code ด้วยแอป [Expo Go](https://expo.dev/go)** บนมือถือ (ต้องใช้ Wi-Fi เครือข่ายเดียวกันกับคอมพิวเตอร์ และเวอร์ชัน Expo Go ต้องรองรับ SDK 54)
+   - [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
+   - [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
+   - [Development build](https://docs.expo.dev/develop/development-builds/introduction/)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+   > **แก้ปัญหาสแกน QR แล้วหน้าจอขึ้นขาว/ไม่มีอะไรเกิดขึ้น:** ส่วนใหญ่มาจากมือถือเชื่อมต่อกับเซิร์ฟเวอร์ Metro ไม่ได้ (ไฟร์วอลล์/เครือข่ายบล็อก หรืออยู่คนละเครือข่ายกับคอม) ให้ลองรันด้วยโหมด tunnel แทน:
+   >
+   > ```bash
+   > npx expo start --tunnel
+   > ```
 
-## Get a fresh project
+## วิธีใช้งานแอป
 
-When you're ready, run:
+1. เปิดแอป จะเห็นแผนที่ด้านบนพร้อมหมุดของสถานที่ทั้ง 10 แห่ง (มีป้ายชื่อกำกับ) และรายชื่อสถานที่ด้านล่าง
+2. แตะรายการสถานที่ที่ต้องการในลิสต์ → แผนที่จะเลื่อน/ซูมไปยังตำแหน่งนั้น และรายการที่เลือกจะถูกไฮไลต์
+3. หรือแตะหมุดบนแผนที่โดยตรงก็เลือกสถานที่นั้นได้เช่นกัน
 
-```bash
-npm run reset-project
-```
+## การเพิ่ม/แก้ไขสถานที่
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+แก้ไขได้ที่ [constants/places.ts](constants/places.ts) โดยเพิ่ม/แก้ object ในอาร์เรย์ `PLACES` แต่ละรายการต้องมี `id` (ไม่ซ้ำ), `name`, `latitude`, `longitude`, และ `description`
