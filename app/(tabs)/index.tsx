@@ -59,7 +59,6 @@ export default function HomeScreen() {
         initialRegion={DEFAULT_REGION}
         style={styles.map}
         showsUserLocation={true}
-        onMarkerPress={(event) => setSelectedPlaceId(event.nativeEvent.id)}
       >
         {PLACES.map((place) => {
           const isSelected = place.id === selectedPlaceId;
@@ -73,6 +72,7 @@ export default function HomeScreen() {
               }}
               title={place.name}
               description={place.description}
+              onPress={() => setSelectedPlaceId(place.id)}
             >
               <View
                 style={[
